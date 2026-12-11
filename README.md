@@ -90,8 +90,14 @@ There is no `probe`, `watch`, `kill`, or `block` command in this pack.
 
 ## Signals
 
-Resource: `cpu`, `ram`, `storage`, `power`, `fd`, `inode`, `zombie`,
-`fork_bomb`, `runaway`.
+Resource: `cpu`, `ram`, `swap`, `commit`, `pressure`, `io_pressure`, `storage`,
+`power`, `fd`, `inode`, `zombie`, `fork_bomb`, `runaway`.
+
+`swap` is `SwapTotal-SwapFree`, `commit` is `Committed_AS/CommitLimit` and
+`pressure`/`io_pressure` are the PSI `full avg10` values. They exist because
+`ramPercent` (1 − MemAvailable/MemTotal) stays below its threshold while swap
+is full: that is how a host freezes with RAM "available". Missing PSI support
+means "not measured", never "zero pressure".
 
 Security: `listener`, `docker_sock`, `docker_privileged`, `cap_escalation`,
 `unknown_binary`, `crypto_miner`.

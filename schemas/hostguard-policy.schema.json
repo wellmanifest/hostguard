@@ -47,6 +47,10 @@
       "enum": [
         "cpu",
         "ram",
+        "swap",
+        "commit",
+        "pressure",
+        "io_pressure",
         "storage",
         "power",
         "fd",
@@ -249,6 +253,10 @@
       "properties": {
         "cpuPercent": { "type": "number", "minimum": 0, "maximum": 100 },
         "ramPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "swapPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "commitPercent": { "type": "number", "minimum": 0 },
+        "memoryPressureFull": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ioPressureFull": { "type": "number", "minimum": 0, "maximum": 100 },
         "storagePercent": { "type": "number", "minimum": 0, "maximum": 100 },
         "powerWatts": { "type": "number", "minimum": 0 },
         "fdCount": { "type": "integer", "minimum": 0 },
