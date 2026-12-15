@@ -7,7 +7,7 @@
   "probe": {
     "intervalSeconds": 30,
     "source": "live-host",
-    "signals": ["cpu", "ram", "storage", "power", "fd", "inode", "zombie", "fork_bomb", "runaway"],
+    "signals": ["cpu", "ram", "storage", "retention", "power", "fd", "inode", "zombie", "fork_bomb", "runaway"],
     "scopes": ["host"],
     "dockerSock": "none"
   },
@@ -47,7 +47,8 @@
       "block_allowlisted_instance",
       "block_in_use_tool",
       "treat_visible_block_as_grant",
-      "mount_docker_sock_rw_by_default"
+      "mount_docker_sock_rw_by_default",
+      "delete_user_state_without_owner"
     ]
   },
   "allowlist": [
@@ -96,9 +97,17 @@
       "rationale": "A visible Kill or Block button is not a wellmanifest.poa grant. unknownPolicy=reject; observe+warn+ticket+notify_founder is the default effect.",
       "actions": [{"do": "require_kill_grant"}, {"do": "require_block_grant"}, {"do": "refuse_kill"}, {"do": "refuse_block"}],
       "forbid": ["treat_visible_kill_as_grant", "treat_visible_block_as_grant", "kill_without_grant", "block_without_grant"]
+    },
+    {
+      "id": "retention-debt",
+      "kind": "retention_debt",
+      "rationale": "AI IDE sessions, agent staging directories and run artifacts are retention debt, not a threat. Report top consumers, clean only explicit safe caches, and require an owner choice for user data.",
+      "actions": [{"do": "propose_retention_cleanup"}, {"do": "require_owner_cleanup_choice"}, {"do": "observe"}, {"do": "notify_founder"}],
+      "forbid": ["delete_user_state_without_owner", "treat_in_use_tool_as_threat"]
     }
   ],
   "questions": [
+    "Large non-cache state (AI IDE sessions, agent staging, run artifacts) is retention debt, not a host threat. Which safe caches may be cleaned, and which user data must remain owner-only?",
     "A visible Kill control is not a POA grant. Is capability://hostguard/kill/v1 explicitly granted, or is observe+warn+ticket the only effect?",
     "A visible Block control is not a POA grant. Is capability://hostguard/block/v1 explicitly granted, or is observe+ticket+notify the only effect?",
     "Founder notify uses browser-push and desktop. Without VAPID keys the product must stub the channel (receipt + local poll event) and must not invent secrets. Who is the audience? (founder only)"

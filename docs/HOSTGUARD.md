@@ -22,7 +22,7 @@ PROBE
   SOURCE live-host|injected-snapshot
   SCOPE host|container|docker-engine
   DOCKER_SOCK none|read-only
-  SIGNAL cpu|ram|storage|power|fd|inode|zombie|fork_bomb|runaway|listener|docker_sock|docker_privileged|cap_escalation|unknown_binary|crypto_miner
+  SIGNAL cpu|ram|swap|commit|pressure|io_pressure|storage|retention|power|fd|inode|zombie|fork_bomb|runaway|listener|docker_sock|docker_privileged|cap_escalation|unknown_binary|crypto_miner
 POLICY observe-default
   UNKNOWN reject
   DEFAULT observe

@@ -66,6 +66,16 @@ class ClassifyTests(unittest.TestCase):
         self.assertFalse(document["policy"]["block"]["granted"])
         self.assertEqual(document["policy"]["notify"]["audience"], "founder")
 
+    def test_retention_signal_emits_retention_debt(self) -> None:
+        answers = _load("linux-host.interview.json")
+        answers["signals"] = list(answers.get("signals") or []) + ["retention"]
+        document = hostguard.classify(answers)
+        decision = next(item for item in document["classifications"] if item["kind"] == "retention_debt")
+        self.assertIn("propose_retention_cleanup", {item["do"] for item in decision["actions"]})
+        self.assertIn("require_owner_cleanup_choice", {item["do"] for item in decision["actions"]})
+        self.assertIn("delete_user_state_without_owner", decision["forbid"])
+        self.assertEqual(hostguard.validate_policy(document), [])
+
     def test_docker_interview_emits_security_kinds(self) -> None:
         document = hostguard.classify(_load("linux-dev-docker.interview.json"))
         kinds = {item["kind"] for item in document["classifications"]}

@@ -12,6 +12,7 @@ PROBE
   SIGNAL cpu
   SIGNAL ram
   SIGNAL storage
+  SIGNAL retention
   SIGNAL power
   SIGNAL fd
   SIGNAL inode
@@ -52,6 +53,7 @@ POLICY observe-default
   FORBID block_in_use_tool
   FORBID treat_visible_block_as_grant
   FORBID mount_docker_sock_rw_by_default
+  FORBID delete_user_state_without_owner
 
 NOTIFY
   AUDIENCE founder
@@ -101,6 +103,16 @@ CLASSIFY served-artifact
   ACTION probe_live_host
   FORBID treat_editor_as_host
 
+CLASSIFY retention-debt
+  KIND retention_debt
+  RATIONALE "AI IDE sessions, agent staging directories and run artifacts are retention debt, not a threat. Report top consumers, clean only explicit safe caches, and require an owner choice for user data."
+  ACTION propose_retention_cleanup
+  ACTION require_owner_cleanup_choice
+  ACTION observe
+  ACTION notify_founder
+  FORBID delete_user_state_without_owner
+  FORBID treat_in_use_tool_as_threat
+
 CLASSIFY capability-surface
   KIND capability_surface
   RATIONALE "A visible Kill or Block button is not a wellmanifest.poa grant. unknownPolicy=reject; observe+warn+ticket+notify_founder is the default effect."
@@ -114,6 +126,7 @@ CLASSIFY capability-surface
   FORBID block_without_grant
 
 QUESTIONS
+  QUESTION "Large non-cache state (AI IDE sessions, agent staging, run artifacts) is retention debt, not a host threat. Which safe caches may be cleaned, and which user data must remain owner-only?"
   QUESTION "A visible Kill control is not a POA grant. Is capability://hostguard/kill/v1 explicitly granted, or is observe+warn+ticket the only effect?"
   QUESTION "A visible Block control is not a POA grant. Is capability://hostguard/block/v1 explicitly granted, or is observe+ticket+notify the only effect?"
   QUESTION "Founder notify uses browser-push and desktop. Without VAPID keys the product must stub the channel (receipt + local poll event) and must not invent secrets. Who is the audience? (founder only)"

@@ -47,7 +47,12 @@
       "enum": [
         "cpu",
         "ram",
+        "swap",
+        "commit",
+        "pressure",
+        "io_pressure",
         "storage",
+        "retention",
         "power",
         "fd",
         "inode",
@@ -72,6 +77,7 @@
         "init_pid",
         "runaway_process",
         "resource_pressure",
+        "retention_debt",
         "fork_bomb",
         "zombie_storm",
         "probe_noise",
@@ -104,7 +110,9 @@
         "require_kill_grant",
         "require_block_grant",
         "skip_in_use_tool",
-        "ignore_probe_noise"
+        "ignore_probe_noise",
+        "propose_retention_cleanup",
+        "require_owner_cleanup_choice"
       ]
     },
     "forbidDo": {
@@ -124,7 +132,8 @@
         "treat_visible_kill_as_grant",
         "treat_visible_block_as_grant",
         "treat_probe_noise_as_debt",
-        "mount_docker_sock_rw_by_default"
+        "mount_docker_sock_rw_by_default",
+        "delete_user_state_without_owner"
       ]
     },
     "probe": {
@@ -249,6 +258,10 @@
       "properties": {
         "cpuPercent": { "type": "number", "minimum": 0, "maximum": 100 },
         "ramPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "swapPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "commitPercent": { "type": "number", "minimum": 0 },
+        "memoryPressureFull": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ioPressureFull": { "type": "number", "minimum": 0, "maximum": 100 },
         "storagePercent": { "type": "number", "minimum": 0, "maximum": 100 },
         "powerWatts": { "type": "number", "minimum": 0 },
         "fdCount": { "type": "integer", "minimum": 0 },
