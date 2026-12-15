@@ -32,6 +32,7 @@ SIGNALS = {
     "cpu",
     "ram",
     "storage",
+    "retention",
     "power",
     "fd",
     "inode",
@@ -54,6 +55,7 @@ KINDS = {
     "init_pid",
     "runaway_process",
     "resource_pressure",
+    "retention_debt",
     "fork_bomb",
     "zombie_storm",
     "probe_noise",
@@ -77,6 +79,8 @@ ACTIONS = {
     "refuse_kill",
     "propose_block",
     "refuse_block",
+    "propose_retention_cleanup",
+    "require_owner_cleanup_choice",
     "block",
     "ask_clarifying_questions",
     "classify_before_threat",
@@ -103,6 +107,7 @@ FORBIDS = {
     "treat_visible_block_as_grant",
     "treat_probe_noise_as_debt",
     "mount_docker_sock_rw_by_default",
+    "delete_user_state_without_owner",
 }
 SOURCES = {"live-host", "injected-snapshot"}
 HOST_KINDS = {"linux-generic", "container", "vm"}
@@ -155,6 +160,11 @@ INUSE_QUESTION = (
 BLOCK_QUESTION = (
     "A visible Block control is not a POA grant. Is capability://hostguard/"
     "block/v1 explicitly granted, or is observe+ticket+notify the only effect?"
+)
+RETENTION_QUESTION = (
+    "Large non-cache state (AI IDE sessions, agent staging, run artifacts) is "
+    "retention debt, not a host threat. Which safe caches may be cleaned, and "
+    "which user data must remain owner-only?"
 )
 NOTIFY_QUESTION = (
     "Founder notify uses browser-push and desktop. Without VAPID keys the "
@@ -401,6 +411,19 @@ def classify(answers: Mapping[str, Any]) -> dict[str, Any]:
     if visible_block or not block_granted:
         questions.append(BLOCK_QUESTION)
 
+    if "retention" in signals:
+        classifications.append(
+            _classification(
+                "retention-debt",
+                "retention_debt",
+                "AI IDE sessions, agent staging directories and run artifacts are retention debt, not a threat. Report top consumers, clean only explicit safe caches, and require an owner choice for user data.",
+                ("propose_retention_cleanup", "require_owner_cleanup_choice", "observe", "notify_founder"),
+                ("delete_user_state_without_owner", "treat_in_use_tool_as_threat"),
+                (RETENTION_QUESTION,),
+            )
+        )
+        questions.append(RETENTION_QUESTION)
+
     if notify_founder:
         questions.append(NOTIFY_QUESTION)
 
@@ -594,6 +617,7 @@ def validate_policy(document: Mapping[str, Any]) -> list[Finding]:
         "block_allowlisted_instance": "HG-BLOCK-001",
         "block_in_use_tool": "HG-INUSE-001",
         "mount_docker_sock_rw_by_default": "HG-DOCKER-001",
+        "delete_user_state_without_owner": "HG-RETENTION-001",
     }
     required_forbids = list(REQUIRED_FORBIDS)
     if policy.get("block") is not None:

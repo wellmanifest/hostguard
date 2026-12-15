@@ -35,6 +35,7 @@ Each rule has an id, a MUST, and the test that proves it.
 | `RES-009` log and state caps | Logs, history DBs, caches have size caps with rotation/compaction (a 2.5 GB history file is a finding). Caps are in config, with defaults. | Test: writes past cap rotate; total footprint stays under cap. |
 | `RES-010` multi-install precedence | If several executables of the same product are on `PATH`, the product (or `doctor`) reports the shadowed ones and versions. | `doctor` output lists all resolved binaries. |
 | `RES-011` doctor command | `doctor` checks RES-001, 003, 004, 005, 009, 010 offline, exits non-zero on any failure, and prints the exact repair command. | Run against a fixture home with each fault injected. |
+| `RES-014` retention debt | Cleanup reports classify large state roots into safe cache and user data; only explicit safe-cache paths may be cleaned automatically, and a vendor size-probe timeout is reported as incomplete rather than zero. | Fixture home with AI IDE state and an injected `docker system df` timeout; report keeps both sizes and the timeout warning. |
 
 ## Escalation
 

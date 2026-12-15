@@ -32,9 +32,9 @@
     },
     {
       "id": "signals",
-      "prompt": "Which signals should the probe inspect? (comma-separated: cpu, ram, storage, power, fd, inode, zombie, fork_bomb, runaway, listener, docker_sock, docker_privileged, cap_escalation, unknown_binary, crypto_miner)",
+      "prompt": "Which signals should the probe inspect? (comma-separated: cpu, ram, storage, power, fd, inode, zombie, fork_bomb, runaway, listener, docker_sock, docker_privileged, cap_escalation, unknown_binary, crypto_miner, retention)",
       "type": "enum-list",
-      "choices": ["cpu", "ram", "storage", "power", "fd", "inode", "zombie", "fork_bomb", "runaway", "listener", "docker_sock", "docker_privileged", "cap_escalation", "unknown_binary", "crypto_miner"],
+      "choices": ["cpu", "ram", "storage", "power", "fd", "inode", "zombie", "fork_bomb", "runaway", "listener", "docker_sock", "docker_privileged", "cap_escalation", "unknown_binary", "crypto_miner", "retention"],
       "required": true
     },
     {
