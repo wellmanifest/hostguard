@@ -11,7 +11,11 @@
     {
       "kind": "repository",
       "id": "github:wellmanifest/hostguard",
-      "responsibilities": ["semantics", "validation", "compatibility"]
+      "responsibilities": [
+        "semantics",
+        "validation",
+        "compatibility"
+      ]
     }
   ],
   "source": {
@@ -34,7 +38,7 @@
     {
       "path": "schemas/hostguard-policy.schema.json",
       "role": "normative-source",
-      "digest": "sha256:996f9a2f8e18ad6fd815a4b170a0754d022a690dad3d19c0244b895aab166d99"
+      "digest": "sha256:c048d11552acdc20294f07a2cecb5102483723b589fb357322303c64839513e6"
     },
     {
       "path": "schemas/hostguard-interview.schema.json",
@@ -49,17 +53,17 @@
     {
       "path": "questions/interview.json",
       "role": "profile",
-      "digest": "sha256:9748c4eac735c247e3a1c3e6ee88f0e10b7903f52830d3dde189f16ead8e7abb"
+      "digest": "sha256:cbf118b458f2925a287985bd2eb5921d35e36551e86ecdb5c359a19164d175b4"
     },
     {
       "path": "src/hostguard.py",
       "role": "parser-contract",
-      "digest": "sha256:dcddbe6db68fc86d31d4b8359f5a90558ecc3bff90298aa6ad57dfaf2fb397aa"
+      "digest": "sha256:1f0921de02327cfc793957764f395396a1728cdc36587dea61bd1fb8b6902d21"
     },
     {
       "path": "docs/HOSTGUARD.md",
       "role": "documentation",
-      "digest": "sha256:d3f8982212781aa08398db48820795f94d3fcd2fddbe9ea5849b19787ae4715c"
+      "digest": "sha256:5aa6090a0dc518fd70782ae20bb6c3aa57a481fe9a8655250380230e5e2f27b1"
     },
     {
       "path": "docs/INTERVIEW.md",
@@ -184,12 +188,12 @@
     {
       "path": "examples/linux-host.hostguard.json",
       "role": "example",
-      "digest": "sha256:29a424587b524db51d71d494b0682f31886f97b18775484caf0247d278ea220a"
+      "digest": "sha256:05e80e46ac7f10d1df87c8589f7fdbd18eef120a70f507b4282b015e02ea1f19"
     },
     {
       "path": "examples/linux-host.hostguard.dsl",
       "role": "example",
-      "digest": "sha256:3352942486eee8423002103e87cb653d85d94c81ccbee8b657e1b080efdbda2b"
+      "digest": "sha256:b4411d5cd4b89211c8bc1ad23a2cb4fecd97ec3e30fe11a9fe0e743902bcb8cf"
     },
     {
       "path": "examples/linux-dev-docker.hostguard.json",
@@ -208,8 +212,14 @@
     }
   ],
   "namespaces": [
-    { "prefix": "wellmanifest", "uri": "https://wellmanifest.com/" },
-    { "prefix": "hostguard", "uri": "https://wellmanifest.com/hostguard/" }
+    {
+      "prefix": "wellmanifest",
+      "uri": "https://wellmanifest.com/"
+    },
+    {
+      "prefix": "hostguard",
+      "uri": "https://wellmanifest.com/hostguard/"
+    }
   ],
   "projections": [
     {
@@ -238,14 +248,24 @@
     "naturalLanguage": "typed-source-only",
     "sourceSchema": "wellmanifest.hostguard/interview/v1",
     "modelAuthority": "none",
-    "strict": true
+    "strict": true,
+    "decisionProtocol": "none"
   },
   "documentation": {
     "vocabularyKind": "commands",
     "commandRoot": "docs",
     "errorRoot": "docs/ERROR",
     "criticalRoot": "docs/CRITICAL",
-    "commands": ["HOSTGUARD", "INTERVIEW", "CLASSIFY", "SUGGEST", "VALIDATE", "NOTIFY", "DOCKER", "RAPL"],
+    "commands": [
+      "HOSTGUARD",
+      "INTERVIEW",
+      "CLASSIFY",
+      "SUGGEST",
+      "VALIDATE",
+      "NOTIFY",
+      "DOCKER",
+      "RAPL"
+    ],
     "errorCodes": [
       "HG-KIND-001",
       "HG-GRANT-001",
@@ -261,13 +281,22 @@
       "HG-INUSE-001",
       "HG-DOCKER-001"
     ],
-    "criticalCodes": ["HG-KILL-001", "HG-BLOCK-001"]
+    "criticalCodes": [
+      "HG-KILL-001",
+      "HG-BLOCK-001"
+    ]
   },
   "findingPolicy": {
     "schema": "wellmanifest.dsl/findings/v1",
-    "requiredProducers": ["wellmanifest.hostguard.validator"],
-    "securityProducers": ["wellmanifest.hostguard.validator"],
-    "blockingSeverities": ["critical"],
+    "requiredProducers": [
+      "wellmanifest.hostguard.validator"
+    ],
+    "securityProducers": [
+      "wellmanifest.hostguard.validator"
+    ],
+    "blockingSeverities": [
+      "critical"
+    ],
     "requireEvaluable": true,
     "blockUnresolvedSecurity": true
   },
@@ -279,7 +308,11 @@
     "runtimeIsolation": false
   },
   "conformance": {
-    "levels": ["manifest", "contract", "runtime"],
+    "levels": [
+      "manifest",
+      "contract",
+      "runtime"
+    ],
     "commands": [
       "PYTHONPATH=src python3 -m hostguard validate examples/linux-host.hostguard.json",
       "PYTHONPATH=src python3 -m unittest discover -s tests"
