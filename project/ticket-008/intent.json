@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-008",
+  "summary": "Add errors/README.md catalog indexing hostguard error runbooks",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-008/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "errors/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "942385228d11d66fbb596f50e05be3dd95b30ec2",
+    "targetBranch": "main",
+    "outcome": "Add errors/README.md indexing all 15 docs/ERROR/ codes and 2 docs/CRITICAL/ codes to satisfy wellmanifest/logs (clearing GOV-LOGS-MISSING).",
+    "nonGoals": [
+      "Do not modify existing docs/ERROR/, docs/CRITICAL/, src/, or dsl-manifest.json."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Create errors/README.md as a lightweight consumer-facing index linking directly to the canonical normative runbooks in docs/ERROR/ and docs/CRITICAL/.",
+      "components": [
+        {
+          "name": "error-catalog",
+          "paths": [
+            "errors/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check",
+          "./project/governance-check.sh --base origin/main --no-cache"
+        ],
+        "evidence": "GOV-LOGS-MISSING is cleared and governance-check exits 0."
+      }
+    ]
+  }
+}
