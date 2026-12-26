@@ -125,7 +125,11 @@
           "events/**",
           "error/**",
           "models/**",
-          "proto/**"
+          "proto/**",
+          "dsl-manifest.json",
+          "schemas/**",
+          "examples/**",
+          "questions/**"
         ]
       },
       "interfaces": {
