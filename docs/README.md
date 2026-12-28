@@ -15,6 +15,7 @@ Index of `wellmanifest/hostguard` specifications, guides, and error catalogs.
 - [DOCKER.md](DOCKER.md) — Docker socket safety rules
 - [NOTIFY.md](NOTIFY.md) — founder notification rules
 - [RAPL.md](RAPL.md) — RAPL power probe guidance
+- [USB-HID.md](USB-HID.md) — USB/HID incident classification contract (propose-only)
 
 ## Error and Critical Finding Catalogs
 
