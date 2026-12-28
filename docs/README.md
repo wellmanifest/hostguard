@@ -16,6 +16,7 @@ Index of `wellmanifest/hostguard` specifications, guides, and error catalogs.
 - [NOTIFY.md](NOTIFY.md) — founder notification rules
 - [RAPL.md](RAPL.md) — RAPL power probe guidance
 - [USB-HID.md](USB-HID.md) — USB/HID incident classification contract (propose-only)
+- [Atlas r6.32 R01/R02 Readback](analysis/atlas-r632-r01-r02-readback.md) — independent URTLog #354 (`14/14` slots) and HostGuard G01 telemetry readback ([JSON](analysis/atlas-r632-r01-r02-readback.json))
 
 ## Error and Critical Finding Catalogs
 

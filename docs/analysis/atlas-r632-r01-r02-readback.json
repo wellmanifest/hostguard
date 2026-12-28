@@ -1,0 +1,94 @@
+{
+  "schema": "atlas.r632.r01-r02.readback/v1",
+  "observed_at": "2026-12-28T15:13:09+01:00",
+  "release": "Atlas r6.32",
+  "tracks": ["R01", "R02"],
+  "execution_authority": false,
+  "auto_import": false,
+  "production_hold": true,
+  "owner_repository": "wellmanifest/hostguard",
+  "source_revision": "8a667b099d62cd60a24c7588c5f25ee1a7ca0e5e",
+  "r01_urtlog_and_reactor_slots": {
+    "service": "uritime-urtlog-api.service",
+    "pid": 2087626,
+    "active_since": "2026-12-28T11:56:01+01:00",
+    "deployed_pythonpath": "/home/tom/.local/share/uritime/urtlog/releases/fb61bf8e-main/src",
+    "previous_release": "/home/tom/.local/share/uritime/urtlog/releases/b0343c2b-main/src",
+    "repo_head": "fb61bf8e53724ae0a53427dfc1b3ef5ba49d27f5",
+    "deployed_matches_pr354_head": true,
+    "observer_service": "urireactor-atlas-r6182.service",
+    "observer_revision": "f2ad35089c197606894ea56126e1fcb307f29b8a",
+    "endpoint_timings_ms_10_trials": {
+      "health": { "status": 200, "p50_ms": 2.272, "p95_ms": 4.898, "min_ms": 1.121, "max_ms": 21.904 },
+      "events_wellmanifest_hostguard_limit5": { "status": 200, "p50_ms": 1.977, "p95_ms": 2.317, "min_ms": 1.577, "max_ms": 3.148 },
+      "events_semcod_apifit_limit5": { "status": 200, "p50_ms": 2.274, "p95_ms": 4.367, "min_ms": 1.485, "max_ms": 4.453 }
+    },
+    "baseline_before_fb61bf8e": {
+      "slot_234": { "observed_at": "2026-12-28T10:31:08.149097Z", "budget_exhausted": 78, "read_error": 22, "empty": 2, "observed": 0, "not_queried": 2 },
+      "slot_237": { "observed_at": "2026-12-28T10:45:55.308316Z", "wall_s": 53.961, "budget_exhausted": 0, "read_error": 13, "empty": 85, "observed": 4, "not_queried": 2 }
+    },
+    "post_fb61bf8e_slots": {
+      "range": ":240..:279",
+      "window_utc": "2026-12-28T11:00:14.901894Z..2026-12-28T14:15:16.693899Z",
+      "accepted_count": 14,
+      "read_error_total": 0,
+      "budget_exhausted_total": 0,
+      "projects_total": 104,
+      "projects_queried_per_slot": 102,
+      "projects_not_queried_per_slot": 2,
+      "wall_clock_s": { "p50": 14.171, "p95": 29.992, "min": 7.271, "max": 36.672 },
+      "slots": [
+        { "slot": 240, "wall_s": 13.852, "read_error": 0, "budget_exhausted": 0, "empty": 97, "observed": 5 },
+        { "slot": 243, "wall_s": 9.007, "read_error": 0, "budget_exhausted": 0, "empty": 99, "observed": 3 },
+        { "slot": 246, "wall_s": 19.508, "read_error": 0, "budget_exhausted": 0, "empty": 98, "observed": 4 },
+        { "slot": 249, "wall_s": 7.993, "read_error": 0, "budget_exhausted": 0, "empty": 97, "observed": 5 },
+        { "slot": 252, "wall_s": 9.875, "read_error": 0, "budget_exhausted": 0, "empty": 97, "observed": 5 },
+        { "slot": 255, "wall_s": 11.693, "read_error": 0, "budget_exhausted": 0, "empty": 96, "observed": 6 },
+        { "slot": 258, "wall_s": 10.891, "read_error": 0, "budget_exhausted": 0, "empty": 95, "observed": 7 },
+        { "slot": 261, "wall_s": 36.672, "read_error": 0, "budget_exhausted": 0, "empty": 94, "observed": 8 },
+        { "slot": 264, "wall_s": 14.489, "read_error": 0, "budget_exhausted": 0, "empty": 94, "observed": 8 },
+        { "slot": 267, "wall_s": 7.271, "read_error": 0, "budget_exhausted": 0, "empty": 95, "observed": 7 },
+        { "slot": 270, "wall_s": 18.002, "read_error": 0, "budget_exhausted": 0, "empty": 96, "observed": 6 },
+        { "slot": 273, "wall_s": 29.549, "read_error": 0, "budget_exhausted": 0, "empty": 96, "observed": 6 },
+        { "slot": 276, "wall_s": 29.992, "read_error": 0, "budget_exhausted": 0, "empty": 96, "observed": 6 },
+        { "slot": 279, "wall_s": 15.576, "read_error": 0, "budget_exhausted": 0, "empty": 95, "observed": 7 }
+      ]
+    },
+    "observation_vs_execution_boundary": {
+      "criterion_states_unknown": 564,
+      "task_actions_hold_for_readback": 256,
+      "board_states_not_observed": 56,
+      "board_states_stale": 46,
+      "worker_states_not_observed": 102,
+      "note": "Clean observer slots prove read-path stability only, not execution completion or criterion acceptance."
+    }
+  },
+  "r02_hostguard_g01_telemetry": {
+    "boot_since": "2026-12-28T10:43:18+01:00",
+    "uptime_hours": 4.48,
+    "load_average_1m_5m_15m": [35.78, 41.16, 40.54],
+    "earlier_owner_report_1457_cet_load": [23.98, 27.99, 34.19],
+    "mem_total_kib": 64173804,
+    "mem_available_kib": 36483588,
+    "swap_total_kib": 58720244,
+    "swap_free_kib": 37373968,
+    "swap_used_kib": 21346276,
+    "memory_psi": { "some": [0.0, 0.32, 0.75], "full": [0.0, 0.12, 0.41] },
+    "io_psi": { "some": [4.02, 6.86, 15.77], "full": [0.55, 0.8, 3.37] },
+    "usb_xhci_dmar_kernel_faults_current_boot": 0,
+    "root_filesystem": { "mount": "/", "size": "1.9T", "used": "1.9T", "avail": "23G", "use_pct": 99 },
+    "hostguard_service_boot_summary": {
+      "unit": "subactor-hostguard.service",
+      "observe_cycles_current_boot": 273,
+      "resource_pressure_events": 268,
+      "resource_pressure_rate_pct": 98.2,
+      "primary_signal": "storage",
+      "kill_proposed": false,
+      "tickets_on_disk": 63
+    }
+  },
+  "not_run": [
+    "24h / 48h sustained HostGuard and USB/HID soak (current boot uptime is 4h 29m)",
+    "Any device reset, swap clearing, or destructive disk cleanup"
+  ]
+}
