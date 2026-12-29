@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-018",
+  "summary": "Close DockURI outputSchema contracts for wellmanifest/hostguard",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-018/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "59da9698e6e93aa4408c2e3728fa203252e1be7e",
+    "targetBranch": "main",
+    "outcome": "Close all 5 non-closed outputSchema contracts (load_hostguard_questionnaire, validate_hostguard_interview, classify_hostguard_interview, validate_hostguard_policy, parse_hostguard_dsl) in operations/dockuri.json and enforce recursive schema closure plus live return-shape parity in operations/test_dockuri_manifest.py without modifying src/ or granting execution authority.",
+    "nonGoals": [
+      "Modifying src/hostguard.py, examples/, or operation IDs, URIs, and inputSchema contracts.",
+      "Granting kill/block, execution, dispatch, auto-import, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep existing wellmanifest.dockuri/manifest/v1 contract structure in operations/dockuri.json and tighten only outputSchema definitions plus conformance tests in operations/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "hostguard-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest operations/test_dockuri_manifest.py"
+        ],
+        "evidence": "All DockURI manifest closure and live return-shape tests pass with zero skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Zero ruff errors and governance gate reports GOV-PASS."
+      }
+    ]
+  }
+}
