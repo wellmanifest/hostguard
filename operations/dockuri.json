@@ -22,7 +22,34 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "id", "version", "purpose", "questions"],
+        "properties": {
+          "schema": {"type": "string"},
+          "id": {"type": "string"},
+          "version": {"type": "string"},
+          "purpose": {"type": "string"},
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "prompt", "type", "required"],
+              "properties": {
+                "id": {"type": "string"},
+                "prompt": {"type": "string"},
+                "type": {"type": "string"},
+                "required": {"type": "boolean"},
+                "choices": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "minimum": {"type": "integer"}
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -43,7 +70,16 @@
       },
       "outputSchema": {
         "type": "array",
-        "items": {"type": "object"}
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "path", "message"],
+          "properties": {
+            "code": {"type": "string"},
+            "path": {"type": "string"},
+            "message": {"type": "string"}
+          }
+        }
       }
     },
     {
@@ -63,7 +99,170 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "id",
+          "version",
+          "purpose",
+          "probe",
+          "policy",
+          "allowlist",
+          "inUse",
+          "thresholds",
+          "classifications",
+          "questions"
+        ],
+        "properties": {
+          "$schema": {"type": "string"},
+          "schema": {"type": "string"},
+          "id": {"type": "string"},
+          "version": {"type": "string"},
+          "purpose": {"type": "string"},
+          "probe": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["signals", "scopes"],
+            "properties": {
+              "intervalSeconds": {"type": "integer"},
+              "source": {"type": "string"},
+              "signals": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "scopes": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "dockerSock": {"type": "string"}
+            }
+          },
+          "policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["effectModel", "escalation", "kill", "forbid"],
+            "properties": {
+              "unknownPolicy": {"type": "string"},
+              "effectModel": {"type": "string"},
+              "defaultAction": {"type": "string"},
+              "escalation": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "kill": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["never"],
+                "properties": {
+                  "capability": {"type": "string"},
+                  "granted": {"type": "boolean"},
+                  "never": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              },
+              "block": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["never"],
+                "properties": {
+                  "capability": {"type": "string"},
+                  "granted": {"type": "boolean"},
+                  "never": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              },
+              "notify": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "audience": {"type": "string"},
+                  "channels": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  },
+                  "payloadSchema": {"type": "string"}
+                }
+              },
+              "forbid": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          },
+          "allowlist": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "value"],
+              "properties": {
+                "kind": {"type": "string"},
+                "value": {"type": "string"}
+              }
+            }
+          },
+          "inUse": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["comms", "images"],
+            "properties": {
+              "comms": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "images": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "skipUntilInterview": {"type": "boolean"}
+            }
+          },
+          "thresholds": {
+            "type": "object",
+            "additionalProperties": {"type": "number"}
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "rationale", "actions", "forbid"],
+              "properties": {
+                "id": {"type": "string"},
+                "kind": {"type": "string"},
+                "rationale": {"type": "string"},
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["do"],
+                    "properties": {
+                      "do": {"type": "string"}
+                    }
+                  }
+                },
+                "forbid": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
       }
     },
     {
@@ -84,7 +283,16 @@
       },
       "outputSchema": {
         "type": "array",
-        "items": {"type": "object"}
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "path", "message"],
+          "properties": {
+            "code": {"type": "string"},
+            "path": {"type": "string"},
+            "message": {"type": "string"}
+          }
+        }
       }
     },
     {
@@ -124,7 +332,170 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "id",
+          "version",
+          "purpose",
+          "probe",
+          "policy",
+          "allowlist",
+          "inUse",
+          "thresholds",
+          "classifications",
+          "questions"
+        ],
+        "properties": {
+          "$schema": {"type": "string"},
+          "schema": {"type": "string"},
+          "id": {"type": "string"},
+          "version": {"type": "string"},
+          "purpose": {"type": "string"},
+          "probe": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["signals", "scopes"],
+            "properties": {
+              "intervalSeconds": {"type": "integer"},
+              "source": {"type": "string"},
+              "signals": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "scopes": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "dockerSock": {"type": "string"}
+            }
+          },
+          "policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["effectModel", "escalation", "kill", "forbid"],
+            "properties": {
+              "unknownPolicy": {"type": "string"},
+              "effectModel": {"type": "string"},
+              "defaultAction": {"type": "string"},
+              "escalation": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "kill": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["never"],
+                "properties": {
+                  "capability": {"type": "string"},
+                  "granted": {"type": "boolean"},
+                  "never": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              },
+              "block": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["never"],
+                "properties": {
+                  "capability": {"type": "string"},
+                  "granted": {"type": "boolean"},
+                  "never": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              },
+              "notify": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "audience": {"type": "string"},
+                  "channels": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  },
+                  "payloadSchema": {"type": "string"}
+                }
+              },
+              "forbid": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          },
+          "allowlist": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "value"],
+              "properties": {
+                "kind": {"type": "string"},
+                "value": {"type": "string"}
+              }
+            }
+          },
+          "inUse": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["comms", "images"],
+            "properties": {
+              "comms": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "images": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "skipUntilInterview": {"type": "boolean"}
+            }
+          },
+          "thresholds": {
+            "type": "object",
+            "additionalProperties": {"type": "number"}
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "rationale", "actions", "forbid"],
+              "properties": {
+                "id": {"type": "string"},
+                "kind": {"type": "string"},
+                "rationale": {"type": "string"},
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["do"],
+                    "properties": {
+                      "do": {"type": "string"}
+                    }
+                  }
+                },
+                "forbid": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
       }
     }
   ]
