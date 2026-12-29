@@ -1,0 +1,131 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-hostguard",
+  "repository": "https://github.com/wellmanifest/hostguard",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "load_hostguard_questionnaire",
+      "name": "load_hostguard_questionnaire",
+      "uri": "proc://wellmanifest-hostguard/load-questionnaire/v1",
+      "desc": "Load the HostGuard interview questionnaire JSON read-only without mutating host state or granting kill/block authority.",
+      "effects": ["read"],
+      "runtimeRef": "src/hostguard.py:load_questionnaire",
+      "tags": ["hostguard", "questionnaire", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "path": {"type": ["string", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_hostguard_interview",
+      "name": "validate_hostguard_interview",
+      "uri": "proc://wellmanifest-hostguard/validate-interview/v1",
+      "desc": "Validate a HostGuard interview document fail-closed without mutating state or granting execution authority.",
+      "effects": ["pure"],
+      "runtimeRef": "src/hostguard.py:validate_interview",
+      "tags": ["hostguard", "interview", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {"type": "object"}
+      }
+    },
+    {
+      "id": "classify_hostguard_interview",
+      "name": "classify_hostguard_interview",
+      "uri": "proc://wellmanifest-hostguard/classify-interview/v1",
+      "desc": "Classify a HostGuard interview answer set into advisory protection posture without executing actions or granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "src/hostguard.py:classify",
+      "tags": ["hostguard", "interview", "classify"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["answers"],
+        "properties": {
+          "answers": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_hostguard_policy",
+      "name": "validate_hostguard_policy",
+      "uri": "proc://wellmanifest-hostguard/validate-policy/v1",
+      "desc": "Validate a HostGuard policy document fail-closed without modifying host state or granting execution authority.",
+      "effects": ["pure"],
+      "runtimeRef": "src/hostguard.py:validate_policy",
+      "tags": ["hostguard", "policy", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {"type": "object"}
+      }
+    },
+    {
+      "id": "render_hostguard_dsl",
+      "name": "render_hostguard_dsl",
+      "uri": "proc://wellmanifest-hostguard/render-dsl/v1",
+      "desc": "Render a HostGuard policy JSON document into canonical HostGuard DSL text read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "src/hostguard.py:render_dsl",
+      "tags": ["hostguard", "dsl", "render"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "parse_hostguard_dsl",
+      "name": "parse_hostguard_dsl",
+      "uri": "proc://wellmanifest-hostguard/parse-dsl/v1",
+      "desc": "Parse HostGuard DSL text into its structured policy JSON representation read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "src/hostguard.py:parse_dsl",
+      "tags": ["hostguard", "dsl", "parse"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
