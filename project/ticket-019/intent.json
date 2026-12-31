@@ -1,0 +1,73 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-019",
+  "summary": "Define a GPU observation vocabulary",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-019/**",
+    "docs/GPU.md",
+    "docs/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "1e542611184883fce7dee67cde4866c1e2f7e4c5",
+    "outcome": "Products share one set of names, units and rules for GPU observations.",
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "No change to the policy schema, thresholds or kinds.",
+      "No automatic intervention."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add one guide next to RAPL.md that maps the fixgpu 0.3.0 snapshot.",
+      "components": [
+        {
+          "name": "documentation",
+          "paths": [
+            "docs/GPU.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "rollback": "Revert the change.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main",
+          "PYTHONPATH=src python3 -m unittest discover -s tests"
+        ],
+        "evidence": "Every property of the fixgpu 0.3.0 snapshot schema is named in docs/GPU.md."
+      }
+    ]
+  }
+}
