@@ -38,7 +38,7 @@
     {
       "path": "schemas/hostguard-policy.schema.json",
       "role": "normative-source",
-      "digest": "sha256:c048d11552acdc20294f07a2cecb5102483723b589fb357322303c64839513e6"
+      "digest": "sha256:6e854982120882d9fd4e0d34a047fbde481e0da1d99381aad837848dea6a9061"
     },
     {
       "path": "schemas/hostguard-interview.schema.json",
@@ -58,7 +58,7 @@
     {
       "path": "src/hostguard.py",
       "role": "parser-contract",
-      "digest": "sha256:1f0921de02327cfc793957764f395396a1728cdc36587dea61bd1fb8b6902d21"
+      "digest": "sha256:14d661bd5a4bbd9af8c30660c13bbe5f05b26e9ab5cf07125d2b0b6810d0ba17"
     },
     {
       "path": "docs/HOSTGUARD.md",
