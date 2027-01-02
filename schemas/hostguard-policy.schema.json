@@ -19,6 +19,7 @@
       "items": { "$ref": "#/$defs/allowlistEntry" }
     },
     "inUse": { "$ref": "#/$defs/inUse" },
+    "journal": { "$ref": "#/$defs/journal" },
     "thresholds": { "$ref": "#/$defs/thresholds" },
     "classifications": {
       "type": "array",
@@ -250,6 +251,51 @@
       "properties": {
         "kind": { "enum": ["comm", "cgroup", "pid", "image", "tool", "path", "exe"] },
         "value": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "journal": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Minimum journal retention, storage cap, and rate-limiting policy for autonomy systemd units (RES-015). Propose-only contract; enforcement belongs to adopting hosts/products.",
+      "required": [
+        "journalRetentionHours",
+        "maxSizeBytes",
+        "rateLimitIntervalSec",
+        "rateLimitBurst"
+      ],
+      "properties": {
+        "journalRetentionHours": {
+          "type": "integer",
+          "minimum": 72,
+          "description": "Minimum journal history retention window in hours for autonomy units (must be >= 72)."
+        },
+        "maxSizeBytes": {
+          "type": "integer",
+          "minimum": 1048576,
+          "description": "Maximum total journal storage cap in bytes (SystemMaxUse / RuntimeMaxUse)."
+        },
+        "maxFileBytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "description": "Optional per-file journal rotation cap in bytes (SystemMaxFileSize / RuntimeMaxFileSize)."
+        },
+        "rateLimitIntervalSec": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Rate-limiting window in seconds (RateLimitIntervalSec) to bound chatty units."
+        },
+        "rateLimitBurst": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum log messages allowed per rateLimitIntervalSec window (RateLimitBurst) before suppression."
+        },
+        "autonomyUnits": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "description": "Optional list of autonomy systemd unit names or glob patterns covered by this retention contract."
+        }
       }
     },
     "thresholds": {
