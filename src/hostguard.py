@@ -116,6 +116,19 @@ CHANNELS = {"browser-push", "desktop"}
 DOCKER_SOCK = {"none", "read-only"}
 ALLOWLIST_KINDS = {"comm", "cgroup", "pid", "image", "tool", "path", "exe"}
 MIN_INTERVAL = 5
+MIN_JOURNAL_RETENTION_HOURS = 72
+MIN_JOURNAL_MAX_SIZE_BYTES = 1048576
+MIN_JOURNAL_MAX_FILE_BYTES = 65536
+MIN_JOURNAL_RATE_LIMIT_INTERVAL_SEC = 1
+MIN_JOURNAL_RATE_LIMIT_BURST = 1
+JOURNAL_ALLOWED_FIELDS = {
+    "journalRetentionHours",
+    "maxSizeBytes",
+    "maxFileBytes",
+    "rateLimitIntervalSec",
+    "rateLimitBurst",
+    "autonomyUnits",
+}
 PROTECTED_NEVER = ("pid:1", "guardian_self", "allowlisted_instance")
 BLOCK_NEVER = ("pid:1", "guardian_self", "allowlisted_instance", "in_use_tool")
 REQUIRED_FORBIDS = (
@@ -201,6 +214,74 @@ def _is_identifier(value: Any) -> bool:
 
 def _is_semver(value: Any) -> bool:
     return isinstance(value, str) and bool(SEMVER.fullmatch(value))
+
+
+def _is_strict_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def validate_journal(journal: Any) -> list[Finding]:
+    findings: list[Finding] = []
+    if not isinstance(journal, Mapping):
+        return [Finding("HG-RES-001", "journal must be an object", "$.journal")]
+    unknown = sorted(set(journal) - JOURNAL_ALLOWED_FIELDS)
+    if unknown:
+        findings.append(Finding("HG-KIND-001", f"unknown journal fields {unknown}", "$.journal"))
+
+    required_bounds = (
+        ("journalRetentionHours", MIN_JOURNAL_RETENTION_HOURS),
+        ("maxSizeBytes", MIN_JOURNAL_MAX_SIZE_BYTES),
+        ("rateLimitIntervalSec", MIN_JOURNAL_RATE_LIMIT_INTERVAL_SEC),
+        ("rateLimitBurst", MIN_JOURNAL_RATE_LIMIT_BURST),
+    )
+    for field, minimum in required_bounds:
+        value = journal.get(field)
+        if not _is_strict_int(value) or value < minimum:
+            findings.append(
+                Finding(
+                    "HG-RES-001",
+                    f"journal.{field} must be an integer >= {minimum}",
+                    f"$.journal.{field}",
+                )
+            )
+
+    if "maxFileBytes" in journal:
+        max_file = journal.get("maxFileBytes")
+        if not _is_strict_int(max_file) or max_file < MIN_JOURNAL_MAX_FILE_BYTES:
+            findings.append(
+                Finding(
+                    "HG-RES-001",
+                    f"journal.maxFileBytes must be an integer >= {MIN_JOURNAL_MAX_FILE_BYTES}",
+                    "$.journal.maxFileBytes",
+                )
+            )
+        else:
+            max_size = journal.get("maxSizeBytes")
+            if _is_strict_int(max_size) and max_file > max_size:
+                findings.append(
+                    Finding(
+                        "HG-RES-001",
+                        "journal.maxFileBytes must not exceed journal.maxSizeBytes",
+                        "$.journal.maxFileBytes",
+                    )
+                )
+
+    if "autonomyUnits" in journal:
+        units = journal.get("autonomyUnits")
+        if (
+            not isinstance(units, list)
+            or not units
+            or not all(isinstance(u, str) and 1 <= len(u) <= 160 for u in units)
+            or len(set(units)) != len(units)
+        ):
+            findings.append(
+                Finding(
+                    "HG-RES-001",
+                    "journal.autonomyUnits must be a non-empty list of unique strings (1..160 chars)",
+                    "$.journal.autonomyUnits",
+                )
+            )
+    return findings
 
 
 def load_questionnaire(path: Path | None = None) -> dict[str, Any]:
@@ -719,6 +800,9 @@ def validate_policy(document: Mapping[str, Any]) -> list[Finding]:
             findings.append(Finding("HG-SERVE-001", "served_artifact must forbid treat_editor_as_host", prefix))
         if kind == "probe_noise" and "treat_probe_noise_as_debt" not in item_forbid:
             findings.append(Finding("HG-NOISE-001", "probe_noise must forbid treat_probe_noise_as_debt", prefix))
+
+    if "journal" in document:
+        findings.extend(validate_journal(document["journal"]))
 
     if "inventory_vs_runtime" not in kinds_seen:
         findings.append(Finding("HG-CLASSIFY-001", "policy must classify inventory_vs_runtime", "$.classifications"))
