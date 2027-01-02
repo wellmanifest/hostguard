@@ -154,6 +154,59 @@ class ValidateTests(unittest.TestCase):
         codes = {item.code for item in hostguard.validate_policy(document)}
         self.assertIn("HG-INUSE-001", codes)
 
+    def test_autonomy_journal_example_passes(self) -> None:
+        document = _load("autonomy-journal.hostguard.json")
+        self.assertEqual(hostguard.validate_policy(document), [])
+        self.assertEqual(hostguard.main(["validate", str(EXAMPLES / "autonomy-journal.hostguard.json")]), 0)
+
+    def test_journal_retention_below_72h_fixture_fails(self) -> None:
+        path = EXAMPLES / "invalid" / "journal-retention-below-72h.hostguard.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        findings = hostguard.validate_policy(document)
+        self.assertIn(
+            ("HG-RES-001", "$.journal.journalRetentionHours"),
+            {(item.code, item.path) for item in findings},
+        )
+        self.assertNotEqual(hostguard.main(["validate", str(path)]), 0)
+
+    def test_journal_rejects_below_floor_boolean_and_missing_bounds(self) -> None:
+        cases = [
+            ({"journalRetentionHours": True}, "$.journal.journalRetentionHours"),
+            ({"maxSizeBytes": 1024}, "$.journal.maxSizeBytes"),
+            ({"maxFileBytes": 1024}, "$.journal.maxFileBytes"),
+            ({"maxSizeBytes": 1048576, "maxFileBytes": 2097152}, "$.journal.maxFileBytes"),
+            ({"rateLimitIntervalSec": 0}, "$.journal.rateLimitIntervalSec"),
+            ({"rateLimitBurst": 0}, "$.journal.rateLimitBurst"),
+        ]
+        for overrides, expected_path in cases:
+            with self.subTest(overrides=overrides):
+                document = _load("autonomy-journal.hostguard.json")
+                document["journal"].update(overrides)
+                findings = hostguard.validate_policy(document)
+                self.assertIn(("HG-RES-001", expected_path), {(f.code, f.path) for f in findings})
+        missing = _load("autonomy-journal.hostguard.json")
+        del missing["journal"]["rateLimitBurst"]
+        findings = hostguard.validate_policy(missing)
+        self.assertIn(("HG-RES-001", "$.journal.rateLimitBurst"), {(f.code, f.path) for f in findings})
+
+    def test_journal_rejects_unknown_fields_non_object_and_invalid_units(self) -> None:
+        non_obj = _load("autonomy-journal.hostguard.json")
+        non_obj["journal"] = None
+        self.assertIn(("HG-RES-001", "$.journal"), {(f.code, f.path) for f in hostguard.validate_policy(non_obj)})
+
+        extra = _load("autonomy-journal.hostguard.json")
+        extra["journal"]["unexpected"] = 1
+        self.assertIn(("HG-KIND-001", "$.journal"), {(f.code, f.path) for f in hostguard.validate_policy(extra)})
+
+        for units in ([], ["a.service", "a.service"], [""]):
+            with self.subTest(units=units):
+                bad_units = _load("autonomy-journal.hostguard.json")
+                bad_units["journal"]["autonomyUnits"] = units
+                self.assertIn(
+                    ("HG-RES-001", "$.journal.autonomyUnits"),
+                    {(f.code, f.path) for f in hostguard.validate_policy(bad_units)},
+                )
+
 
 class ProjectionTests(unittest.TestCase):
     def test_suggest_emits_document_hostguard(self) -> None:
