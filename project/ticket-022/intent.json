@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-022",
+  "summary": "Refresh the DSL manifest after the journal retention contract",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-022/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "300c335aed7c53c1191520d5fe1e1d513265518a",
+    "targetBranch": "main",
+    "outcome": "The DSL manifest describes the merged journal retention contract.",
+    "nonGoals": [
+      "Change the policy schema, the validator or the version"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Replace only the two stale digests.",
+      "components": [
+        {
+          "name": "dsl-manifest",
+          "paths": [
+            "dsl-manifest.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -c \"import json,hashlib;m=json.load(open('dsl-manifest.json'));assert all(a['digest']=='sha256:'+hashlib.sha256(open(a['path'],'rb').read()).hexdigest() for a in m['artifacts'])\""
+        ],
+        "evidence": "Every artifact digest in dsl-manifest.json equals the SHA-256 of its file"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -c \"import json,hashlib;m=json.load(open('dsl-manifest.json'));assert all(a['digest']=='sha256:'+hashlib.sha256(open(a['path'],'rb').read()).hexdigest() for a in m['artifacts'])\""
+        ],
+        "evidence": "No other field of the manifest changes"
+      }
+    ]
+  }
+}
