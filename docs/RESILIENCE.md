@@ -36,6 +36,31 @@ Each rule has an id, a MUST, and the test that proves it.
 | `RES-010` multi-install precedence | If several executables of the same product are on `PATH`, the product (or `doctor`) reports the shadowed ones and versions. | `doctor` output lists all resolved binaries. |
 | `RES-011` doctor command | `doctor` checks RES-001, 003, 004, 005, 009, 010 offline, exits non-zero on any failure, and prints the exact repair command. | Run against a fixture home with each fault injected. |
 | `RES-014` retention debt | Cleanup reports classify large state roots into safe cache and user data; only explicit safe-cache paths may be cleaned automatically, and a vendor size-probe timeout is reported as incomplete rather than zero. | Fixture home with AI IDE state and an injected `docker system df` timeout; report keeps both sizes and the timeout warning. |
+| `RES-015` autonomy journal retention | Systemd user and system journals for autonomy units MUST retain at least 72 hours of history (`journal.journalRetentionHours >= 72`), cap total and per-file footprint (`journal.maxSizeBytes`, optional `journal.maxFileBytes`), and enforce per-window rate limiting (`journal.rateLimitIntervalSec`, `journal.rateLimitBurst`) so chatty units cannot evict recent incident history (motivated by the ~40 min / 172.5 MB journal exhaustion incident in `heyasa/heyasa#679`). | Policy validator rejects any `wellmanifest.hostguard/policy/v1` document with `journal.journalRetentionHours < 72` or invalid size/rate-limit bounds; product fixture injects a chatty-unit burst and asserts rate limiting preserves >= 72 h history within the configured cap. |
+
+## Autonomy journal retention contract (RES-015)
+
+The optional top-level `journal` object in `wellmanifest.hostguard/policy/v1`
+(`schemas/hostguard-policy.schema.json`) defines the normative, propose-only
+retention and noise-control fields consumed by Part 2 validation (`PLF-44918`)
+and adopting hosts/products:
+
+- `journal.journalRetentionHours` (integer, required, `>= 72`) — minimum
+  retained journal window in hours for autonomy units.
+- `journal.maxSizeBytes` (integer, required, `>= 1048576`) — maximum total
+  journal storage cap in bytes (`SystemMaxUse` / `RuntimeMaxUse`).
+- `journal.maxFileBytes` (integer, optional, `>= 65536`) — per-file journal
+  rotation cap in bytes (`SystemMaxFileSize` / `RuntimeMaxFileSize`).
+- `journal.rateLimitIntervalSec` (integer, required, `>= 1`) — rate-limiting
+  window in seconds (`RateLimitIntervalSec`) to bound chatty units.
+- `journal.rateLimitBurst` (integer, required, `>= 1`) — maximum log messages
+  allowed per `rateLimitIntervalSec` window (`RateLimitBurst`) before
+  suppression.
+- `journal.autonomyUnits` (array of unique non-empty strings, optional) —
+  autonomy systemd unit names or glob patterns covered by the policy.
+
+This pack declares the contract only; journald configuration, enforcement, and
+runtime rate-limit verification belong to adopting hosts and products.
 
 ## Escalation
 
@@ -52,10 +77,11 @@ recover their own daemon.
 ## Regression guard
 
 Adopting repos add the table above as a conformance test suite. A change that
-removes a proof test, or lowers a default (floor, deadline, cap) without a
-ticket, fails review. Fault-injection fixtures (tmpfs, unlinked socket, fake
-daemon PID) are the regression anchors; the incident above is the named
-regression case `incident-stale-socket-enospc`.
+removes a proof test, lowers a default (floor, deadline, cap) without a
+ticket, or lowers `journal.journalRetentionHours` below 72 h / removes
+rate-limit or size caps without a ticket, fails review. Fault-injection
+fixtures (tmpfs, unlinked socket, fake daemon PID) are the regression anchors;
+the incident above is the named regression case `incident-stale-socket-enospc`.
 
 ## Adoption at any scale
 
